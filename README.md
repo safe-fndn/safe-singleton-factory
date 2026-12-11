@@ -1,5 +1,13 @@
 # Safe Singleton Factory
 
+> [!WARNING]
+>
+> **This repository is being deprecated.**
+>
+> Following the recent announcement that secp256k1 is no longer considered secure, we can no longer rely on the security of the key used to sign the Safe singleton factory deployment transactions. Safe contracts are migrating to the [EIP-7997](https://eips.ethereum.org/EIPS/eip-7997) `CREATE2` factory, which is included in Glamsterdam and is already available on most chains.
+>
+> New network requests are still accepted for now, but will stop being accepted in the near future.
+
 Singleton factory used by Safe-related contracts based on https://github.com/Arachnid/deterministic-deployment-proxy
 
 The original library used a pre-signed transaction without a chain ID to allow deployment on different chains. Some chains do not allow such transactions to be submitted (e.g. Celo and Avalanche); therefore, this repository will provide the same factory that can be deployed via a pre-signed transaction that includes the chain ID. The key that is used to sign is controlled by the Safe team.
